@@ -1,0 +1,40 @@
+{{- $title := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) -}}
+{{- $desc := site.Params.description -}}
+{{- if .Description }}{{ $desc = .Description }}{{ else if and (not .IsHome) .Summary }}{{ $desc = .Summary | plainify | truncate 160 }}{{ end -}}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="icon" href="{{ "img/tevi-logo.svg" | relURL }}" type="image/svg+xml">
+<meta name="theme-color" content="#c73735">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fi_FI">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+
+<link rel="preload" href="{{ "fonts/archivo-latin-wdth.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{ $css := resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+
+{{ if .IsHome }}
+<script type="application/ld+json">
+{{- dict
+  "@context" "https://schema.org"
+  "@type" "HVACBusiness"
+  "name" site.Title
+  "url" site.Home.Permalink
+  "description" site.Params.description
+  "telephone" site.Params.phoneLink
+  "image" (absURL "img/tevi-logo.svg")
+  "areaServed" "FI"
+  "address" (dict
+    "@type" "PostalAddress"
+    "streetAddress" site.Params.streetAddress
+    "postalCode" site.Params.postalCode
+    "addressLocality" site.Params.city
+    "addressCountry" "FI")
+  | jsonify (dict "noHTMLEscape" true) | safeJS -}}
+</script>
+{{ end }}

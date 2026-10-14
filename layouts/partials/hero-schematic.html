@@ -1,0 +1,83 @@
+<figure class="sheet">
+  <div class="plot">
+  <svg class="schematic" viewBox="0 0 960 400" role="img" aria-labelledby="sch-t sch-d" xmlns="http://www.w3.org/2000/svg">
+    <title id="sch-t">Lämmönjakokeskuksen toimintaperiaate</title>
+    <desc id="sch-d">Kaukolämmön menovesi tulee lämmönsiirtimeen, luovuttaa lämpönsä rakennuksen lämmitysverkon vedelle ja palaa jäähtyneenä paluuvetenä takaisin kaukolämpöverkkoon.</desc>
+    <defs>
+      <linearGradient id="gradV" gradientUnits="userSpaceOnUse" x1="0" y1="130" x2="0" y2="290">
+        <stop offset="0" style="stop-color:var(--meno)"/>
+        <stop offset="1" style="stop-color:var(--paluu)"/>
+      </linearGradient>
+    </defs>
+
+    <!-- lämmönsiirrin -->
+    <rect class="hx-frame" x="340" y="88" width="160" height="244" rx="6"/>
+    <g class="hx-plates">
+      <line x1="355" y1="100" x2="355" y2="320"/><line x1="367" y1="100" x2="367" y2="320"/>
+      <line x1="409" y1="100" x2="409" y2="320"/><line x1="421" y1="100" x2="421" y2="320"/><line x1="433" y1="100" x2="433" y2="320"/>
+      <line x1="475" y1="100" x2="475" y2="320"/><line x1="487" y1="100" x2="487" y2="320"/>
+    </g>
+
+    <!-- kaukolämpöpuoli: meno sisään, paluu ulos -->
+    <path class="pipe" d="M0 130 H390 V290 H0" stroke="url(#gradV)"/>
+    <path class="flow" d="M0 130 H390 V290 H0" stroke="url(#gradV)"/>
+
+    <!-- rakennuksen verkko: paluu sisään, meno ulos -->
+    <path class="pipe" d="M960 290 H450 V130 H960" stroke="url(#gradV)"/>
+    <path class="flow" d="M960 290 H450 V130 H960" stroke="url(#gradV)"/>
+
+    <!-- säätöventtiili kaukolämmön menossa -->
+    <g class="part" transform="translate(190 130)">
+      <polygon points="-18,-12 -18,12 0,0"/><polygon points="18,-12 18,12 0,0"/>
+      <line x1="0" y1="0" x2="0" y2="-24"/><line x1="-9" y1="-24" x2="9" y2="-24"/>
+    </g>
+    <!-- energiamittari kaukolämmön paluussa -->
+    <g class="part" transform="translate(190 290)">
+      <rect x="-26" y="-16" width="52" height="32" rx="3"/>
+      <text class="in" x="0" y="5" text-anchor="middle">kWh</text>
+    </g>
+
+    <!-- kiertovesipumppu rakennuksen menossa -->
+    <g class="part" transform="translate(650 130)">
+      <circle r="22"/><polygon points="-8,-12 -8,12 13,0" class="solid"/>
+    </g>
+    <!-- sulkuventtiili -->
+    <g class="part" transform="translate(790 130)">
+      <polygon points="-18,-12 -18,12 0,0"/><polygon points="18,-12 18,12 0,0"/>
+      <line x1="0" y1="0" x2="0" y2="-24"/><line x1="-9" y1="-24" x2="9" y2="-24"/>
+    </g>
+    <!-- paisuntasäiliö -->
+    <g class="part">
+      <line x1="740" y1="290" x2="740" y2="322"/>
+      <rect x="718" y="322" width="44" height="62" rx="22"/>
+    </g>
+
+    <!-- tekstit -->
+    <g class="lbl">
+      <text class="head" x="0" y="52">Kaukolämpöverkko</text>
+      <text class="head" x="960" y="52" text-anchor="end">Rakennuksen lämmitysverkko</text>
+
+      <text class="meno" x="0" y="114">Menovesi</text>
+      <text class="paluu" x="0" y="274">Paluuvesi</text>
+      <text class="meno" x="960" y="114" text-anchor="end">Menovesi</text>
+      <text class="paluu" x="960" y="274" text-anchor="end">Paluuvesi</text>
+
+      <text x="420" y="72" text-anchor="middle">Lämmönsiirrin</text>
+      <text x="190" y="184" text-anchor="middle">Säätöventtiili</text>
+      <text x="190" y="334" text-anchor="middle">Energiamittari</text>
+      <text x="650" y="184" text-anchor="middle">Kiertovesipumppu</text>
+      <text x="790" y="184" text-anchor="middle">Sulkuventtiili</text>
+      <text x="776" y="360" text-anchor="start">Paisuntasäiliö</text>
+    </g>
+  </svg>
+  </div>
+
+  <figcaption class="titleblock">
+    <dl>
+      <div><dt>Piirros</dt><dd>Lämmönjakokeskus</dd></div>
+      <div><dt class="k-meno">Menovesi</dt><dd>Tuo lämmön kohteeseen</dd></div>
+      <div><dt class="k-paluu">Paluuvesi</dt><dd>Palaa jäähtyneenä takaisin</dd></div>
+      <div><dt>Urakoitsija</dt><dd>Tevi Systems Oy</dd></div>
+    </dl>
+  </figcaption>
+</figure>

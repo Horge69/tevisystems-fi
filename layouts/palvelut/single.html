@@ -1,0 +1,11 @@
+{{ define "main" }}
+<article class="page wrap">
+  <p class="crumb"><a href="{{ "palvelut/" | relURL }}">Palvelut</a></p>
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.summary }}<p class="lead">{{ . }}</p>{{ end }}
+  <div class="prose">
+    {{ .Content }}
+  </div>
+  <p class="actions"><a class="btn btn-primary" href="#tarjous">Pyydä tarjous</a></p>
+</article>
+{{ end }}

@@ -1,0 +1,37 @@
+baseURL = 'https://www.tevisystems.fi/'
+title = 'Tevi Systems Oy'
+defaultContentLanguage = 'fi'
+locale = 'fi-FI'
+enableRobotsTXT = true
+disableKinds = ['taxonomy', 'term', 'rss']
+
+[params]
+  description = 'Tevi Systems Oy on valtakunnallisesti toimiva LVI-urakoitsija. Liike- ja toimitilakohteiden LVI-urakointi, saneeraukset, huolto, lämmönjakokeskukset, lämpöpumppujärjestelmät ja kaukolämpöverkostot.'
+  phone = '050 345 5019'
+  phoneLink = '+358503455019'
+  # Lisää sähköpostiosoite tähän, niin se ilmestyy sivustolle automaattisesti.
+  email = ''
+  streetAddress = 'Ymmyrkäisentie 12 A2'
+  postalCode = '85100'
+  city = 'Kalajoki'
+
+[menus]
+  [[menus.main]]
+    name = 'Palvelut'
+    pageRef = '/palvelut'
+    weight = 10
+  [[menus.main]]
+    name = 'Referenssit'
+    pageRef = '/referenssit'
+    weight = 20
+  [[menus.main]]
+    name = 'Yritys'
+    pageRef = '/yritys'
+    weight = 30
+  [[menus.main]]
+    name = 'Yhteystiedot'
+    pageRef = '/yhteystiedot'
+    weight = 40
+
+[minify]
+  minifyOutput = true

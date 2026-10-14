@@ -1,0 +1,53 @@
+{{ define "main" }}
+<section class="hero wrap">
+  <div class="hero-text">
+    <h1>{{ .Params.heroTitle }}</h1>
+    <p class="lead">{{ .Params.heroLead }}</p>
+    <p class="actions">
+      <a class="btn btn-primary" href="#tarjous">Pyydä tarjous</a>
+      <a class="btn btn-ghost" href="#palvelut">Katso palvelut</a>
+    </p>
+  </div>
+  {{ partial "hero-schematic.html" . }}
+</section>
+
+<section class="block wrap" id="palvelut">
+  <div class="block-head">
+    <h2>Palvelut</h2>
+    <p>{{ .Params.servicesIntro }}</p>
+  </div>
+  {{ partial "service-rows.html" . }}
+</section>
+
+<section class="block block-paper">
+  <div class="wrap">
+    <div class="block-head">
+      <h2>Näin työ etenee</h2>
+      <p>{{ .Params.stepsIntro }}</p>
+    </div>
+    {{ with .Params.steps }}
+    <ol class="steps">
+      {{ range . }}
+      <li>
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+      </li>
+      {{ end }}
+    </ol>
+    {{ end }}
+  </div>
+</section>
+
+<section class="block wrap duo">
+  <div>
+    <h2>Yritys</h2>
+    <p>{{ .Params.aboutText }}</p>
+    <p><a class="textlink" href="{{ "yritys/" | relURL }}">Lue lisää yrityksestä</a></p>
+  </div>
+  <div>
+    <h2>Referenssit</h2>
+    <p>{{ .Params.referencesText }}</p>
+    <p><a class="textlink" href="#tarjous">Pyydä referenssilista</a></p>
+  </div>
+</section>
+{{ end }}

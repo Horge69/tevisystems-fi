@@ -1,0 +1,28 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-cta" id="tarjous">
+      <h2>Kerro kohteesta, niin palaamme asiaan</h2>
+      <p>Kerro kohteen sijainti, työn laajuus ja toivottu aikataulu. Soita tai lähetä tarjouspyyntö, niin sovitaan jatko.</p>
+      <p class="reach">
+        <a class="phone" href="tel:{{ site.Params.phoneLink }}">{{ site.Params.phone }}</a>
+        {{ with site.Params.email }}<a class="mail" href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+      </p>
+    </div>
+
+    <div class="foot-meta">
+      <address>
+        <strong>Tevi Systems Oy</strong><br>
+        {{ site.Params.streetAddress }}<br>
+        {{ site.Params.postalCode }} {{ site.Params.city }}
+      </address>
+      <nav aria-label="Alavalikko">
+        <ul>
+          {{ range site.Menus.main }}
+          <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+          {{ end }}
+        </ul>
+      </nav>
+      <p class="small">© {{ now.Year }} Tevi Systems Oy</p>
+    </div>
+  </div>
+</footer>

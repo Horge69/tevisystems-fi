@@ -1,0 +1,16 @@
+{{ define "main" }}
+<article class="page wrap">
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+  <div class="prose">
+    {{ .Content }}
+  </div>
+  {{ with .Pages }}
+  <ul class="rows">
+    {{ range . }}
+    <li><a href="{{ .RelPermalink }}"><h3>{{ .Title }}</h3><p>{{ .Params.summary }}</p></a></li>
+    {{ end }}
+  </ul>
+  {{ end }}
+</article>
+{{ end }}
