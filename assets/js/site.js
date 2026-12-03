@@ -69,7 +69,7 @@ if (map) {
 
   // Listan kohde korostaa paikkakuntansa kartalla.
   const byName = new Map(cities.map((g) => [g.dataset.name, g]));
-  document.querySelectorAll(".year li[data-city]").forEach((li) => {
+  document.querySelectorAll("li[data-city]").forEach((li) => {
     const g = byName.get(li.dataset.city);
     if (!g) return;
     li.addEventListener("pointerenter", () => { g.classList.remove("ping"); void g.getBBox(); g.classList.add("ping"); });

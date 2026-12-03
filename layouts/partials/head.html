@@ -27,7 +27,7 @@
 
 {{ if .IsHome }}
 {{- $people := slice -}}
-{{- range site.Data.yhteystiedot -}}
+{{- range hugo.Data.yhteystiedot -}}
   {{- $people = $people | append (dict
     "@type" "Person"
     "name" .name

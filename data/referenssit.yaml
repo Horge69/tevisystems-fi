@@ -1,12 +1,52 @@
 # Referenssikohteet vuosittain, uusin ensin.
 # city = paikkakunta kartalla; sen on löydyttävä tiedostosta data/paikkakunnat.yaml.
 # Jos kohteella ei ole yhtä paikkakuntaa, jätä city pois.
+# featured: true nostaa kohteen etusivulle (noin 6–8 kohdetta).
+- year: 2027
+  items:
+    - { name: Sale Pyhätunturi, city: Pyhätunturi }
+    - { name: Senaatti-kiinteistöt }
+    - { name: Friends & Burgers, city: Hämeenlinna }
+    - { name: Friends & Burgers Lielahti, city: Tampere }
+    - { name: Halmesmäen halli, city: Vaasa }
+    - { name: Finvacuum halli, city: Sipoo, place: "Sipoo, Söderkulla" }
+- year: 2026
+  items:
+    - { name: Biltema, city: Joensuu, featured: true }
+    - { name: S-market Levi, city: Levi }
+    - { name: Sale Ruka, city: Ruka }
+    - { name: Lidl Kiviruukki, city: Espoo }
+    - { name: Burger King Paimio, city: Paimio }
+    - { name: Burger King Tammisto, city: Vantaa }
+    - { name: Liikerakennus Harkkokuja 2, city: Vantaa }
+    - { name: Liikerakennus Kauppatie 10, city: Vantaa }
+    - { name: Liikerakennus Sähkötie 10, city: Vantaa }
+    - { name: "Mall of Tripla, tilamuutoksia", city: Helsinki }
+    - { name: Huiliasema Tammisto, city: Vantaa }
+    - { name: Taco Bell Redi, city: Helsinki }
+    - { name: Jedun päärakennus, city: Kalajoki }
+    - { name: Sale lämpöpumppulaitos, city: Oulainen }
+    - { name: Toyota Herttoniemi, city: Helsinki }
+    - { name: Tyngän aluekoulu, city: Kalajoki, place: Tynkä }
+    - { name: KFC Kaivopiha, city: Helsinki }
+- year: 2025
+  items:
+    - { name: Mapei tuotantotila, city: Tuusula, featured: true }
+    - { name: Senaatti-kiinteistöt, city: Salo }
+    - { name: Puuilo Mäntsälä, city: Mäntsälä }
+    - { name: "Mall of Tripla, tilamuutoksia", city: Helsinki }
+    - { name: Prisma lämpöpumppulaitos, city: Ylivieska }
+    - { name: S-market lämpöpumppulaitos, city: Haapavesi }
+    - { name: Lidl Redi, city: Helsinki }
+    - { name: KFC Kamppi, city: Helsinki }
+    - { name: New Yorker Jumbo, city: Vantaa }
+    - { name: New Yorker, city: Jyväskylä }
 - year: 2024
   items:
     - { name: Haapajärven koulu, city: Haapajärvi }
     - { name: Liikerakennussaneeraus, city: Espoo }
-    - { name: Kauppakeskus Kuukkeli, city: Saariselkä }
-    - { name: VEO kiinteistöt, city: Vaasa }
+    - { name: Kauppakeskus Kuukkeli, city: Saariselkä, featured: true }
+    - { name: VEO kiinteistöjen laajennus, city: Vaasa }
     - { name: Mehiläinen, city: Kalajoki }
     - { name: Noutovarasto, city: Vantaa }
     - { name: Lidl modernisointi, city: Helsinki, place: "Helsinki, Malmi" }
@@ -14,11 +54,11 @@
     - { name: Logistiikkakeskus, city: Sipoo }
     - { name: "Tilamuutokset Itis, Tripla", city: Helsinki }
     - { name: Makkaratalo toimistoremontti, city: Helsinki }
-    - { name: Burger King Tripla, city: Helsinki }
+    - { name: Burger King Tripla, city: Helsinki, featured: true }
 - year: 2023
   items:
     - { name: Aqva Finland toimitilat, city: Helsinki }
-    - { name: Naantalin Sataman terminaalirakennus, city: Naantali }
+    - { name: Naantalin Sataman terminaalirakennus, city: Naantali, featured: true }
     - { name: Raisio Liikekeskus, city: Raisio }
     - { name: Jula myymälä, city: Kerava }
     - { name: Puuilo/Saka myymälä, city: Vantaa }
@@ -29,6 +69,7 @@
     - { name: Bygmax myymälä, city: Kaarina }
     - { name: Onninen Lauste, city: Raisio }
     - { name: Lidl Vallila, city: Helsinki }
+    - { name: Toimistosaneeraus, city: Espoo }
 - year: 2022
   items:
     - { name: Motonet myymälä, city: Järvenpää }
@@ -47,7 +88,7 @@
     - { name: Ravintolasaneeraus, city: Espoo }
 - year: 2021
   items:
-    - { name: Ruukinkankaan koulu, city: Suomussalmi }
+    - { name: Ruukinkankaan koulu, city: Suomussalmi, featured: true }
     - { name: Myyrmanni liiketilamuutos, city: Vantaa }
     - { name: L&T toimitilat, city: Jyväskylä }
     - { name: Ahlsell toimitilat, city: Vantaa }
@@ -66,15 +107,15 @@
     - { name: Tivoli Sariola halli, city: Kerava }
     - { name: Pretec varastohalli, city: Kirkkonummi }
     - { name: Lidl, city: Helsinki, place: "Helsinki, Pakila" }
-    - { name: Fennovoima hallintorakennus, city: Pyhäjoki }
+    - { name: Fennovoima hallintorakennus, city: Pyhäjoki, featured: true }
     - { name: NHK navettakeskus, city: Haapavesi }
     - { name: NHK navettakeskus, city: Kalajoki }
     - { name: Tutkimuslaitos, city: Helsinki }
     - { name: Real Foods elintarvikevarasto, city: Lempäälä }
 - year: 2019
   items:
-    - { name: Olympiastadion, city: Helsinki }
-    - { name: RHT16 Bosch pääkonttori, city: Vantaa }
+    - { name: Olympiastadion, city: Helsinki, featured: true }
+    - { name: RHT16 Bosch pääkonttori, city: Vantaa, featured: true }
     - { name: Merenojan yhtenäiskoulu, city: Kalajoki }
     - { name: Lumon tehtaan laajennus, city: Kouvola }
     - { name: Kati korjaamohalli, city: Kalajoki }
@@ -84,6 +125,8 @@
     - { name: KTK Autohalli, city: Espoo }
     - { name: Best Caravan myymälä, city: Kaarina }
     - { name: Lasistamo tuotantotila, city: Helsinki }
+    - { name: Lidl saneeraus, city: Hyvinkää }
+    - { name: Jysk Myyrmanni, city: Vantaa }
 - year: 2018
   items:
     - { name: Olympiastadionin museo, city: Helsinki }
@@ -97,14 +140,14 @@
     - { name: Autosi myymälä, city: Lempäälä }
     - { name: Burger King, city: Raisio }
     - { name: Finavia Burger King/Bistro, city: Vantaa, place: Helsinki-Vantaan lentoasema }
-    - { name: Toimistotalo, city: Helsinki, place: "Helsinki, Elimäenkatu" }
+    - { name: "Runkoviemärisaneeraus, toimistotalo", city: Helsinki, place: "Helsinki, Elimäenkatu" }
 - year: 2017
   items:
     - { name: US Parts varasto, city: Helsinki }
     - { name: Auto Outlet Ferrari, city: Lempäälä }
     - { name: Ahlsell tukkumyymälä, city: Raahe }
     - { name: Koy Kalajoen Latovainio, city: Kalajoki }
-    - { name: Hakaniemen kauppahalli, city: Helsinki }
+    - { name: Hakaniemen kauppahalli, city: Helsinki, featured: true }
     - { name: Laserle tuotantotilat, city: Helsinki }
     - { name: Lidl Graniittitalo, city: Helsinki }
     - { name: Lidl Kallio, city: Helsinki }

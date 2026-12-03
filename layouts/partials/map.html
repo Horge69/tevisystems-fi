@@ -2,7 +2,7 @@
      Projektio vastaa skriptiä, jolla map-land.html on tehty: x = (lon-20)*26.28+6, y = (70.2-lat)*60+6. */}}
 {{- $s := newScratch -}}
 {{- $first := 9999 -}}
-{{- range site.Data.referenssit -}}
+{{- range hugo.Data.referenssit -}}
   {{- $y := .year -}}
   {{- if lt $y $first }}{{ $first = $y }}{{ end -}}
   {{- range .items -}}
@@ -12,13 +12,13 @@
     {{- end -}}
   {{- end -}}
 {{- end -}}
-{{- range site.Data.referenssit }}{{ range .items }}{{ with .city }}{{ if not (index site.Data.paikkakunnat .) }}{{ errorf "Paikkakunnalta %q puuttuvat koordinaatit tiedostosta data/paikkakunnat.yaml" . }}{{ end }}{{ end }}{{ end }}{{ end -}}
+{{- range hugo.Data.referenssit }}{{ range .items }}{{ with .city }}{{ if not (index hugo.Data.paikkakunnat .) }}{{ errorf "Paikkakunnalta %q puuttuvat koordinaatit tiedostosta data/paikkakunnat.yaml" . }}{{ end }}{{ end }}{{ end }}{{ end -}}
 {{- $labels := dict "Kalajoki" (slice 15 4 "start") "Helsinki" (slice 0 22 "middle") "Saariselkä" (slice -10 4 "end") -}}
 <figure class="map" data-map>
   <svg viewBox="0 0 322 642" role="img" aria-labelledby="map-t">
     <title id="map-t">Suomen kartta, johon on merkitty referenssikohteiden paikkakunnat</title>
     {{ partial "map-land.html" . }}
-    {{- range $name, $ll := site.Data.paikkakunnat }}
+    {{- range $name, $ll := hugo.Data.paikkakunnat }}
       {{- with $s.Get (print "n|" $name) }}
         {{- $n := . -}}
         {{- $years := $s.Get (print "y|" $name) | uniq | sort -}}

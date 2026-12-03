@@ -1,0 +1,29 @@
+{{ define "main" }}
+<div class="wrap stage">
+  <div class="flow">
+    <header class="hero page-hero">
+      <h1>{{ .Title }}</h1>
+      <p class="lead">{{ .Params.lead }}</p>
+    </header>
+
+    {{ partial "map-col.html" . }}
+
+    <section class="refs refs-all" aria-label="Kaikki referenssit">
+      {{ partial "year-chart.html" . }}
+      {{ range hugo.Data.referenssit }}
+      {{- $cs := slice -}}
+      {{- range .items }}{{ with .city }}{{ $cs = $cs | append . }}{{ end }}{{ end -}}
+      {{- $nc := len (uniq $cs) -}}
+      <section class="year" data-year="{{ .year }}" data-summary="Vuonna {{ .year }} {{ len .items }} {{ cond (eq (len .items) 1) "kohde" "kohdetta" }} {{ $nc }} paikkakunnalla." aria-labelledby="y{{ .year }}">
+        <h2 id="y{{ .year }}">{{ .year }}</h2>
+        <ul>
+          {{ range .items }}
+          <li{{ with .city }} data-city="{{ . }}"{{ end }}><span class="ref-name">{{ .name }}</span>{{ with or .place .city }} <span class="ref-place">{{ . }}</span>{{ end }}</li>
+          {{ end }}
+        </ul>
+      </section>
+      {{ end }}
+    </section>
+  </div>
+</div>
+{{ end }}

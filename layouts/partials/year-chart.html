@@ -1,5 +1,5 @@
 {{/* Pylväskaavio: kohteiden määrä vuosittain. Pylväs on linkki saman vuoden listaan. */}}
-{{- $rows := sort site.Data.referenssit "year" -}}
+{{- $rows := sort hugo.Data.referenssit "year" -}}
 {{- $max := 0 -}}
 {{- range $rows }}{{ if gt (len .items) $max }}{{ $max = len .items }}{{ end }}{{ end -}}
 {{- $maxShown := false -}}

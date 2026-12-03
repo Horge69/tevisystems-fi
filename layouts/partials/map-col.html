@@ -1,0 +1,7 @@
+{{- $sum := partial "ref-summary.html" . -}}
+<div class="map-col">
+  <div class="map-sticky">
+    {{ partial "map.html" . }}
+    <p class="map-caption" data-caption data-default="{{ $sum.text }}" aria-live="polite">{{ $sum.text }}</p>
+  </div>
+</div>

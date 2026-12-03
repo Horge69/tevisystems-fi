@@ -120,12 +120,12 @@ a:hover { color: var(--meno); }
 }
 
 .refs { padding-block: clamp(48px, 8vw, 96px) clamp(64px, 10vw, 128px); }
-.refs h2, .band h2 { font-size: clamp(2.75rem, 6.5vw, 5rem); }
+.refs-featured h2, .band h2 { font-size: clamp(2.75rem, 6.5vw, 5rem); }
 .section-lead { margin: 20px 0 clamp(32px, 5vw, 56px); max-width: 34em; color: var(--ink-2); }
 
 .year { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px 32px; padding-block: 24px 28px; border-top: 1px solid var(--rule); }
-.year h3 { font-size: clamp(2.25rem, 4vw, 3.25rem); color: var(--ink); transition: color 0.3s ease; align-self: start; }
-.year.is-active h3 { color: var(--meno); }
+.year h2 { font-size: clamp(2.25rem, 4vw, 3.25rem); color: var(--ink); transition: color 0.3s ease; align-self: start; }
+.year.is-active h2 { color: var(--meno); }
 .year ul { margin: 0; padding: 0; list-style: none; columns: 2 15rem; column-gap: 32px; }
 .year li { break-inside: avoid; padding: 6px 0 8px; line-height: 1.35; }
 .ref-name { display: block; font-weight: 500; }
@@ -138,8 +138,24 @@ a:hover { color: var(--meno); }
   .map-sticky { position: sticky; top: calc(var(--head) + 28px); }
   .map svg { width: auto; height: min(calc(100vh - var(--head) - 160px), 640px); max-width: 100%; }
   .year { grid-template-columns: 7.5rem minmax(0, 1fr); }
-  .year h3 { position: sticky; top: calc(var(--head) + 24px); }
+  .year h2 { position: sticky; top: calc(var(--head) + 24px); }
 }
+
+/* Etusivun nostot */
+.featured { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--rule); }
+.featured li { padding: 18px 0 20px; border-bottom: 1px solid var(--rule); }
+.f-name { display: block; font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 750; font-stretch: 75%; line-height: 1.05; }
+.f-meta { display: block; margin-top: 6px; color: var(--ink-2); font-size: 0.95rem; }
+@media (min-width: 640px) {
+  .featured { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+}
+.more { margin: 32px 0 0; }
+.more-link { display: inline-block; font-weight: 600; font-size: 1.125rem; color: var(--ink); text-decoration: none; padding: 14px 22px; border: 1.5px solid var(--ink); border-radius: 999px; transition: background 0.2s ease, color 0.2s ease; }
+.more-link:hover { background: var(--ink); color: var(--bg); }
+
+/* Referenssisivu */
+.page-hero { padding-bottom: clamp(24px, 4vw, 40px); }
+.refs-all { padding-top: 0; }
 
 /* Kaavio: kohteet vuosittain */
 .ychart { margin: 0 0 clamp(40px, 6vw, 64px); max-width: 640px; }

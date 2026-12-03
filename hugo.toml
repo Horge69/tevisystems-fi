@@ -21,7 +21,7 @@ disableKinds = ['taxonomy', 'term', 'rss', 'section']
 [menus]
   [[menus.main]]
     name = 'Referenssit'
-    url = '/#referenssit'
+    pageRef = '/referenssit'
     weight = 10
   [[menus.main]]
     name = 'Yritys'

@@ -1,0 +1,16 @@
+{{- /* Palauttaa tiedot referensseistä: kohteiden määrä, paikkakuntien määrä, ensimmäinen vuosi ja tiivistelmälause. */ -}}
+{{- $total := 0 -}}
+{{- $cities := slice -}}
+{{- $years := slice -}}
+{{- range hugo.Data.referenssit -}}
+  {{- $total = add $total (len .items) -}}
+  {{- $years = $years | append .year -}}
+  {{- range .items }}{{ with .city }}{{ $cities = $cities | append . }}{{ end }}{{ end -}}
+{{- end -}}
+{{- $nCities := len (uniq $cities) -}}
+{{- $since := index (sort $years) 0 -}}
+{{- return dict
+  "total" $total
+  "cities" $nCities
+  "since" $since
+  "text" (printf "%d kohdetta %d paikkakunnalla vuodesta %d." $total $nCities $since) -}}
