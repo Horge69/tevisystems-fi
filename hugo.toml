@@ -3,34 +3,37 @@ title = 'Tevi Systems Oy'
 defaultContentLanguage = 'fi'
 locale = 'fi-FI'
 enableRobotsTXT = true
-disableKinds = ['taxonomy', 'term', 'rss']
+disableKinds = ['taxonomy', 'term', 'rss', 'section']
 
 [params]
-  description = 'Tevi Systems Oy on valtakunnallisesti toimiva LVI-urakoitsija. Liike- ja toimitilakohteiden LVI-urakointi, saneeraukset, huolto, lämmönjakokeskukset, lämpöpumppujärjestelmät ja kaukolämpöverkostot.'
-  phone = '050 345 5019'
-  phoneLink = '+358503455019'
-  # Lisää sähköpostiosoite tähän, niin se ilmestyy sivustolle automaattisesti.
-  email = ''
-  streetAddress = 'Ymmyrkäisentie 12 A2'
+  description = 'Tevi Systems Oy on kalajokinen, koko Suomessa toimiva LVI-urakoitsija. Referenssit, yhteystiedot ja laskutustiedot.'
+  businessId = '2863488-1'
+  streetAddress = 'Ymmyrkäisentie 12 A 2'
   postalCode = '85100'
   city = 'Kalajoki'
 
+[params.invoicing]
+  einvoiceAddress = '003728634881'
+  operator = 'Maventa'
+  operatorId = '003721291126'
+  email = 'essi@tevisystems.fi'
+
 [menus]
   [[menus.main]]
-    name = 'Palvelut'
-    pageRef = '/palvelut'
+    name = 'Referenssit'
+    url = '/#referenssit'
     weight = 10
   [[menus.main]]
-    name = 'Referenssit'
-    pageRef = '/referenssit'
+    name = 'Yritys'
+    url = '/#yritys'
     weight = 20
   [[menus.main]]
-    name = 'Yritys'
-    pageRef = '/yritys'
+    name = 'Yhteystiedot'
+    url = '/#yhteystiedot'
     weight = 30
   [[menus.main]]
-    name = 'Yhteystiedot'
-    pageRef = '/yhteystiedot'
+    name = 'Laskutus'
+    url = '/#laskutus'
     weight = 40
 
 [minify]

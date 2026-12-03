@@ -1,10 +1,7 @@
 {{ define "main" }}
-<article class="page wrap">
+<section class="wrap notfound">
   <h1>Sivua ei löytynyt</h1>
-  <p class="lead">Osoite on voinut muuttua tai sivu on poistettu.</p>
-  <p class="actions">
-    <a class="btn btn-primary" href="{{ "/" | relURL }}">Etusivulle</a>
-    <a class="btn btn-ghost" href="{{ "palvelut/" | relURL }}">Palvelut</a>
-  </p>
-</article>
+  <p class="lead">Osoite on voinut muuttua. Kaikki tiedot löytyvät nyt etusivulta.</p>
+  <p><a class="textlink" href="{{ "/" | relURL }}">Siirry etusivulle</a></p>
+</section>
 {{ end }}

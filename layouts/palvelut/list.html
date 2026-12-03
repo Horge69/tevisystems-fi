@@ -1,8 +1,0 @@
-{{ define "main" }}
-<article class="page wrap">
-  <h1>{{ .Title }}</h1>
-  {{ with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
-  {{ partial "service-rows.html" . }}
-  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
-</article>
-{{ end }}

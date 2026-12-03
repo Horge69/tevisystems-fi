@@ -1,0 +1,154 @@
+# Referenssikohteet vuosittain, uusin ensin.
+# city = paikkakunta kartalla; sen on löydyttävä tiedostosta data/paikkakunnat.yaml.
+# Jos kohteella ei ole yhtä paikkakuntaa, jätä city pois.
+- year: 2024
+  items:
+    - { name: Haapajärven koulu, city: Haapajärvi }
+    - { name: Liikerakennussaneeraus, city: Espoo }
+    - { name: Kauppakeskus Kuukkeli, city: Saariselkä }
+    - { name: VEO kiinteistöt, city: Vaasa }
+    - { name: Mehiläinen, city: Kalajoki }
+    - { name: Noutovarasto, city: Vantaa }
+    - { name: Lidl modernisointi, city: Helsinki, place: "Helsinki, Malmi" }
+    - { name: Allastie autoliike, city: Raisio }
+    - { name: Logistiikkakeskus, city: Sipoo }
+    - { name: "Tilamuutokset Itis, Tripla", city: Helsinki }
+    - { name: Makkaratalo toimistoremontti, city: Helsinki }
+    - { name: Burger King Tripla, city: Helsinki }
+- year: 2023
+  items:
+    - { name: Aqva Finland toimitilat, city: Helsinki }
+    - { name: Naantalin Sataman terminaalirakennus, city: Naantali }
+    - { name: Raisio Liikekeskus, city: Raisio }
+    - { name: Jula myymälä, city: Kerava }
+    - { name: Puuilo/Saka myymälä, city: Vantaa }
+    - { name: Veho Olari saneeraus, city: Espoo }
+    - { name: Kamux Lakalaiva, city: Tampere }
+    - { name: Kattokeskus Masala, city: Espoo }
+    - { name: Kamppi liiketilamuutos, city: Helsinki }
+    - { name: Bygmax myymälä, city: Kaarina }
+    - { name: Onninen Lauste, city: Raisio }
+    - { name: Lidl Vallila, city: Helsinki }
+- year: 2022
+  items:
+    - { name: Motonet myymälä, city: Järvenpää }
+    - { name: Tukkumyymälä, city: Ylöjärvi }
+    - { name: Loossihalli, city: Helsinki }
+    - { name: Urheilukeskus, city: Tuusula }
+    - { name: Rusta, city: Pietarsaari }
+    - { name: Padelhalli, city: Raisio }
+    - { name: Tokmanni, city: Kittilä }
+    - { name: Ruokalaremontti Neles, city: Vantaa }
+    - { name: Autokorjaamo, city: Espoo }
+    - { name: Padelhalli, city: Jyväskylä }
+    - { name: Puuilo myymälä, city: Lieto }
+    - { name: Myymälärakennus, city: Raisio }
+    - { name: Lidl Vallila myymälä, city: Helsinki }
+    - { name: Ravintolasaneeraus, city: Espoo }
+- year: 2021
+  items:
+    - { name: Ruukinkankaan koulu, city: Suomussalmi }
+    - { name: Myyrmanni liiketilamuutos, city: Vantaa }
+    - { name: L&T toimitilat, city: Jyväskylä }
+    - { name: Ahlsell toimitilat, city: Vantaa }
+    - { name: Tredu toimitilat, city: Pirkkala }
+    - { name: Padelhalli, city: Järvenpää }
+    - { name: Forum jäähdytystyöt, city: Helsinki }
+    - { name: Rusta myymälä, city: Järvenpää }
+    - { name: Sokeva toimitila, city: Kerava }
+    - { name: Caravan myymälä, city: Lempäälä }
+- year: 2020
+  items:
+    - { name: Blominmäen JVP hallintorakennus, city: Espoo }
+    - { name: Teatterikoulu, city: Helsinki }
+    - { name: Monitoimitilat Friisinmäentie 5, city: Espoo }
+    - { name: Tokmanni myymälä, city: Pietarsaari }
+    - { name: Tivoli Sariola halli, city: Kerava }
+    - { name: Pretec varastohalli, city: Kirkkonummi }
+    - { name: Lidl, city: Helsinki, place: "Helsinki, Pakila" }
+    - { name: Fennovoima hallintorakennus, city: Pyhäjoki }
+    - { name: NHK navettakeskus, city: Haapavesi }
+    - { name: NHK navettakeskus, city: Kalajoki }
+    - { name: Tutkimuslaitos, city: Helsinki }
+    - { name: Real Foods elintarvikevarasto, city: Lempäälä }
+- year: 2019
+  items:
+    - { name: Olympiastadion, city: Helsinki }
+    - { name: RHT16 Bosch pääkonttori, city: Vantaa }
+    - { name: Merenojan yhtenäiskoulu, city: Kalajoki }
+    - { name: Lumon tehtaan laajennus, city: Kouvola }
+    - { name: Kati korjaamohalli, city: Kalajoki }
+    - { name: Teatterikahvila, city: Tampere }
+    - { name: Puuilo myymälä, city: Seinäjoki }
+    - { name: Navetta Manninen, city: Kalajoki }
+    - { name: KTK Autohalli, city: Espoo }
+    - { name: Best Caravan myymälä, city: Kaarina }
+    - { name: Lasistamo tuotantotila, city: Helsinki }
+- year: 2018
+  items:
+    - { name: Olympiastadionin museo, city: Helsinki }
+    - { name: Ilmajoen kunnan päiväkoti, city: Ilmajoki }
+    - { name: Puuilo myymälä, city: Järvenpää }
+    - { name: Päiväkoti Jes, city: Kalajoki }
+    - { name: Tojo-auto autoliike, city: Keminmaa }
+    - { name: Kauppakeskus Parkki, city: Kalajoki }
+    - { name: Lehto Comp2 tuotantotila, city: Oulainen }
+    - { name: Navetta Myllylä, city: Kalajoki }
+    - { name: Autosi myymälä, city: Lempäälä }
+    - { name: Burger King, city: Raisio }
+    - { name: Finavia Burger King/Bistro, city: Vantaa, place: Helsinki-Vantaan lentoasema }
+    - { name: Toimistotalo, city: Helsinki, place: "Helsinki, Elimäenkatu" }
+- year: 2017
+  items:
+    - { name: US Parts varasto, city: Helsinki }
+    - { name: Auto Outlet Ferrari, city: Lempäälä }
+    - { name: Ahlsell tukkumyymälä, city: Raahe }
+    - { name: Koy Kalajoen Latovainio, city: Kalajoki }
+    - { name: Hakaniemen kauppahalli, city: Helsinki }
+    - { name: Laserle tuotantotilat, city: Helsinki }
+    - { name: Lidl Graniittitalo, city: Helsinki }
+    - { name: Lidl Kallio, city: Helsinki }
+    - { name: Burger King Kontula, city: Helsinki }
+    - { name: Fazer toimisto, city: Helsinki }
+    - { name: "Lidl Pakila, Iso Omena", city: Helsinki }
+    - { name: SPR Veripalvelun tilat, city: Espoo, place: "Espoo, Iso Omena" }
+    - { name: "Itäkeskuksen väistötyöt, Finnkino", city: Helsinki }
+    - { name: "Matinkylän metrokeskus, useita liiketiloja", city: Espoo }
+- year: 2016
+  items:
+    - { name: Leon Leikkimaa sisäleikkipuisto, city: Tampere }
+    - { name: Leon Leikkimaa sisäleikkipuisto, city: Kempele }
+    - { name: Real Gate kauppakeskus, city: Lempäälä }
+    - { name: Burger King Kontula, city: Helsinki }
+    - { name: Kannusillan väestönsuoja, city: Espoo }
+    - { name: Lidl myymälöitä, city: Helsinki, place: Pääkaupunkiseutu }
+    - { name: Veikkolan Tenavatalo, city: Kirkkonummi }
+    - { name: Sundbergin Tenavalinna, city: Kirkkonummi }
+    - { name: Fresko Varisto, city: Vantaa }
+    - { name: Senioritalo, city: Karjaa }
+    - { name: Palvelutalo, city: Karjaa }
+    - { name: Parkkihalli Koivukylä, city: Vantaa }
+    - { name: Lidl Tukkutori, city: Helsinki }
+    - { name: Pasta Box Itäkeskus, city: Helsinki }
+    - { name: Fafa’s Itäkeskus, city: Helsinki }
+- year: 2015
+  items:
+    - { name: Puuilo kauppakeskus, city: Oulu }
+    - { name: Autoviihde myymälä, city: Oulu }
+    - { name: Sarlin Group tuotantotilat ja lähettämö, city: Vantaa }
+    - { name: Navetta Sorvari, city: Kalajoki }
+    - { name: Kuntoklubi F8, city: Järvenpää }
+- year: 2014
+  items:
+    - { name: Ramirent aluekeskus, city: Oulu }
+    - { name: Tampereen Ajopelit autoliike, city: Tampere }
+    - { name: Volkswagen Center, city: Lohja }
+- year: 2013
+  items:
+    - { name: Oulun Taxipalvelut, city: Oulu }
+    - { name: Isopahkalan rivitalokiinteistöt, city: Kalajoki }
+    - { name: Kalajoen Lämpö Oy, city: Kalajoki }
+- year: 2012
+  items:
+    - { name: Pientalovaihdinten asennuksia, city: Kalajoki }
+    - { name: Omakotitalourakointia maakunnissa }

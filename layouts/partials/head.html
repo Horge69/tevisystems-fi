@@ -1,11 +1,13 @@
-{{- $title := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) -}}
+{{- $title := cond .IsHome (printf "%s – LVI-urakointi koko Suomessa" site.Title) (printf "%s | %s" .Title site.Title) -}}
 {{- $desc := site.Params.description -}}
-{{- if .Description }}{{ $desc = .Description }}{{ else if and (not .IsHome) .Summary }}{{ $desc = .Summary | plainify | truncate 160 }}{{ end -}}
+{{- $og := absURL "img/og-tevi.png" -}}
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $desc }}">
 <link rel="canonical" href="{{ .Permalink }}">
 <link rel="icon" href="{{ "img/tevi-logo.svg" | relURL }}" type="image/svg+xml">
-<meta name="theme-color" content="#c73735">
+<link rel="apple-touch-icon" href="{{ "img/apple-touch-icon.png" | relURL }}">
+<meta name="theme-color" content="#eef2f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1c24" media="(prefers-color-scheme: dark)">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fi_FI">
@@ -13,28 +15,46 @@
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $og }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tevi Systems Oy: Suomen kartta, johon on merkitty referenssikohteiden paikkakunnat">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="preload" href="{{ "fonts/archivo-latin-wdth.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 
 {{ if .IsHome }}
+{{- $people := slice -}}
+{{- range site.Data.yhteystiedot -}}
+  {{- $people = $people | append (dict
+    "@type" "Person"
+    "name" .name
+    "jobTitle" .role
+    "email" .email
+    "telephone" (replaceRE `^0` "+358" (replace .phone " " ""))) -}}
+{{- end -}}
 <script type="application/ld+json">
 {{- dict
   "@context" "https://schema.org"
   "@type" "HVACBusiness"
   "name" site.Title
   "url" site.Home.Permalink
+  "logo" (absURL "img/tevi-logo.svg")
+  "image" $og
   "description" site.Params.description
-  "telephone" site.Params.phoneLink
-  "image" (absURL "img/tevi-logo.svg")
-  "areaServed" "FI"
+  "vatID" (printf "FI%s" (replace site.Params.businessId "-" ""))
+  "identifier" site.Params.businessId
+  "foundingDate" "2018"
+  "areaServed" (dict "@type" "Country" "name" "Suomi")
   "address" (dict
     "@type" "PostalAddress"
     "streetAddress" site.Params.streetAddress
     "postalCode" site.Params.postalCode
     "addressLocality" site.Params.city
     "addressCountry" "FI")
+  "employee" $people
   | jsonify (dict "noHTMLEscape" true) | safeJS -}}
 </script>
 {{ end }}

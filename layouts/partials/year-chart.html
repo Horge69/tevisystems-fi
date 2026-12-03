@@ -1,0 +1,23 @@
+{{/* Pylväskaavio: kohteiden määrä vuosittain. Pylväs on linkki saman vuoden listaan. */}}
+{{- $rows := sort site.Data.referenssit "year" -}}
+{{- $max := 0 -}}
+{{- range $rows }}{{ if gt (len .items) $max }}{{ $max = len .items }}{{ end }}{{ end -}}
+{{- $maxShown := false -}}
+{{- if gt $max 0 }}
+<figure class="ychart" aria-labelledby="ychart-t">
+  <figcaption id="ychart-t">Kohteet vuosittain</figcaption>
+  <ol class="ychart-cols" style="--n:{{ len $rows }}">
+    {{- range $i, $r := $rows }}
+    {{- $n := len $r.items -}}
+    {{- $isMax := and (eq $n $max) (not $maxShown) -}}
+    {{- if $isMax }}{{ $maxShown = true }}{{ end }}
+    <li>
+      <a href="#y{{ $r.year }}" data-year="{{ $r.year }}" data-tip-value="{{ $n }} {{ cond (eq $n 1) "kohde" "kohdetta" }}" data-tip-label="{{ $r.year }}" aria-label="{{ $r.year }}: {{ $n }} {{ cond (eq $n 1) "kohde" "kohdetta" }}">
+        <span class="ychart-bar" style="--h:{{ div (mul $n 100.0) $max }}%">{{ if $isMax }}<span class="ychart-val" aria-hidden="true">{{ $n }}</span>{{ end }}</span>
+        <span class="ychart-year" aria-hidden="true">{{ if or (eq $i 0) (eq $i (sub (len $rows) 1)) }}{{ $r.year }}{{ else }}’{{ substr (string $r.year) 2 }}{{ end }}</span>
+      </a>
+    </li>
+    {{- end }}
+  </ol>
+</figure>
+{{- end }}

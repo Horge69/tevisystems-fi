@@ -1,0 +1,37 @@
+# Henkilöt yhteystietosivulla, tässä järjestyksessä.
+- name: Tero Turvanen
+  role: Toimitusjohtaja
+  duties: Projektinhoito, urakkalaskenta, huolto- ja asennustilaukset
+  email: tero@tevisystems.fi
+  phone: 0440 686 565
+- name: Ville Vainio
+  role: Projektinhoito
+  duties: Urakkalaskenta
+  email: ville@tevisystems.fi
+  phone: 050 345 5019
+- name: Jose Juola
+  role: Projektinhoito
+  email: jose@tevisystems.fi
+  phone: 044 535 6409
+- name: Teemu Nissinen
+  role: Projektinhoito
+  duties: Ilmanvaihto- ja peltiurakointi, tarjouslaskenta
+  email: teemu.nissinen@tevisystems.fi
+  phone: 050 338 9130
+- name: Kai Pirttijärvi
+  role: LVI-työnjohtaja
+  duties: Huolto ja urakointi
+  area: Koko Suomi
+  email: kai.pirttijarvi@tevisystems.fi
+  phone: 045 139 9599
+- name: Mikko Vikström
+  role: LVI-työnjohtaja
+  duties: Huolto ja urakointi
+  area: Pääkaupunkiseutu
+  email: mikko.vikstrom@tevisystems.fi
+  phone: 050 556 7823
+- name: Essi Lumiaho
+  role: Toimisto
+  duties: Laskutus
+  email: essi@tevisystems.fi
+  phone: 050 350 6797

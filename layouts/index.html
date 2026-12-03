@@ -1,53 +1,123 @@
 {{ define "main" }}
-<section class="hero wrap">
-  <div class="hero-text">
-    <h1>{{ .Params.heroTitle }}</h1>
-    <p class="lead">{{ .Params.heroLead }}</p>
-    <p class="actions">
-      <a class="btn btn-primary" href="#tarjous">Pyydä tarjous</a>
-      <a class="btn btn-ghost" href="#palvelut">Katso palvelut</a>
-    </p>
-  </div>
-  {{ partial "hero-schematic.html" . }}
-</section>
+{{- $total := 0 -}}
+{{- $allCities := slice -}}
+{{- $years := slice -}}
+{{- range site.Data.referenssit -}}
+  {{- $total = add $total (len .items) -}}
+  {{- $years = $years | append .year -}}
+  {{- range .items }}{{ with .city }}{{ $allCities = $allCities | append . }}{{ end }}{{ end -}}
+{{- end -}}
+{{- $allCities = uniq $allCities -}}
+{{- $since := index (sort $years) 0 -}}
+{{- $summary := printf "%d kohdetta %d paikkakunnalla vuodesta %d." $total (len $allCities) $since -}}
 
-<section class="block wrap" id="palvelut">
-  <div class="block-head">
-    <h2>Palvelut</h2>
-    <p>{{ .Params.servicesIntro }}</p>
-  </div>
-  {{ partial "service-rows.html" . }}
-</section>
+<div class="wrap stage">
+  <div class="flow">
+    <section class="hero">
+      <h1>{{ .Params.heroTitle }}</h1>
+      <p class="lead">{{ .Params.heroLead }}</p>
+    </section>
 
-<section class="block block-paper">
-  <div class="wrap">
-    <div class="block-head">
-      <h2>Näin työ etenee</h2>
-      <p>{{ .Params.stepsIntro }}</p>
+    <div class="map-col">
+      <div class="map-sticky">
+        {{ partial "map.html" . }}
+        <p class="map-caption" data-caption data-default="{{ $summary }}" aria-live="polite">{{ $summary }}</p>
+      </div>
     </div>
-    {{ with .Params.steps }}
-    <ol class="steps">
-      {{ range . }}
-      <li>
-        <h3>{{ .title }}</h3>
-        <p>{{ .text }}</p>
-      </li>
+
+    <section class="refs" id="referenssit" aria-labelledby="refs-h">
+      <h2 id="refs-h">Referenssit</h2>
+      <p class="section-lead">{{ .Params.referencesLead }}</p>
+      {{ partial "year-chart.html" . }}
+      {{ range site.Data.referenssit }}
+      {{- $cs := slice -}}
+      {{- range .items }}{{ with .city }}{{ $cs = $cs | append . }}{{ end }}{{ end -}}
+      {{- $nc := len (uniq $cs) -}}
+      <section class="year" data-year="{{ .year }}" data-summary="Vuonna {{ .year }} {{ len .items }} {{ cond (eq (len .items) 1) "kohde" "kohdetta" }} {{ $nc }} paikkakunnalla." aria-labelledby="y{{ .year }}">
+        <h3 id="y{{ .year }}">{{ .year }}</h3>
+        <ul>
+          {{ range .items }}
+          <li{{ with .city }} data-city="{{ . }}"{{ end }}><span class="ref-name">{{ .name }}</span>{{ with or .place .city }} <span class="ref-place">{{ . }}</span>{{ end }}</li>
+          {{ end }}
+        </ul>
+      </section>
       {{ end }}
-    </ol>
-    {{ end }}
+    </section>
+  </div>
+</div>
+
+<section class="wrap band" id="yritys" aria-labelledby="yritys-h">
+  <h2 id="yritys-h">Yritys</h2>
+  <div class="prose">
+    {{ range .Params.history }}<p>{{ . }}</p>{{ end }}
   </div>
 </section>
 
-<section class="block wrap duo">
-  <div>
-    <h2>Yritys</h2>
-    <p>{{ .Params.aboutText }}</p>
-    <p><a class="textlink" href="{{ "yritys/" | relURL }}">Lue lisää yrityksestä</a></p>
-  </div>
-  <div>
-    <h2>Referenssit</h2>
-    <p>{{ .Params.referencesText }}</p>
-    <p><a class="textlink" href="#tarjous">Pyydä referenssilista</a></p>
+<section class="wrap band" id="yhteystiedot" aria-labelledby="yht-h">
+  <h2 id="yht-h">Yhteystiedot</h2>
+  <ul class="people">
+    {{ range site.Data.yhteystiedot }}
+    {{- $tel := replaceRE `^0` "+358" (replace .phone " " "") -}}
+    {{- $parts := split .name " " -}}
+    {{- $vcf := slice "BEGIN:VCARD" "VERSION:3.0"
+          (printf "N:%s;%s;;;" (index (last 1 $parts) 0) (delimit (first (sub (len $parts) 1) $parts) " "))
+          (printf "FN:%s" .name)
+          "ORG:Tevi Systems Oy"
+          (printf "TITLE:%s" .role)
+          (printf "TEL;TYPE=WORK,VOICE:%s" $tel)
+          (printf "EMAIL;TYPE=WORK:%s" .email)
+          (printf "ADR;TYPE=WORK:;;%s;%s;;%s;Finland" site.Params.streetAddress site.Params.city site.Params.postalCode)
+          (printf "URL:%s" site.Home.Permalink)
+          "END:VCARD" -}}
+    <li class="person">
+      <div class="who">
+        <h3>{{ .name }}</h3>
+        <p class="role">{{ .role }}</p>
+      </div>
+      <p class="duties">{{ .duties }}{{ if and .duties .area }}<br>{{ end }}{{ with .area }}Alue: {{ . }}{{ end }}</p>
+      <p class="reach">
+        <a href="tel:{{ $tel }}">{{ .phone }}</a>
+        <a href="mailto:{{ .email }}">{{ .email }}</a>
+        <a class="vcard" href="data:text/vcard;charset=utf-8;base64,{{ delimit $vcf "\r\n" | base64Encode }}" download="{{ .name | urlize }}.vcf">Tallenna yhteystieto</a>
+      </p>
+    </li>
+    {{ end }}
+  </ul>
+  <address class="postal">
+    <strong>Tevi Systems Oy</strong><br>
+    {{ site.Params.streetAddress }}<br>
+    {{ site.Params.postalCode }} {{ site.Params.city }}
+  </address>
+</section>
+
+{{ with site.Params.invoicing }}
+<section class="wrap band" id="laskutus" aria-labelledby="lask-h">
+  <h2 id="lask-h">Laskutus</h2>
+  <div class="billing">
+    <div class="bill">
+      <h3>Verkkolaskut</h3>
+      <dl>
+        <div><dt>Verkkolaskuosoite</dt><dd><span>{{ .einvoiceAddress }}</span><button type="button" class="copy" data-copy="{{ .einvoiceAddress }}">Kopioi</button></dd></div>
+        <div><dt>Välittäjä</dt><dd><span>{{ .operator }}</span></dd></div>
+        <div><dt>Välittäjätunnus</dt><dd><span>{{ .operatorId }}</span><button type="button" class="copy" data-copy="{{ .operatorId }}">Kopioi</button></dd></div>
+        <div><dt>Nimi</dt><dd><span>Tevi Systems Oy</span></dd></div>
+        <div><dt>Y-tunnus</dt><dd><span>{{ site.Params.businessId }}</span><button type="button" class="copy" data-copy="{{ site.Params.businessId }}">Kopioi</button></dd></div>
+      </dl>
+    </div>
+    <div class="bill">
+      <h3>Sähköpostilaskut</h3>
+      <p><a href="mailto:{{ .email }}">{{ .email }}</a></p>
+      <p>Lähetä laskut vain PDF-tiedostoina. Laskun liitteiden on oltava samassa tiedostossa kuin lasku.</p>
+    </div>
+    <div class="bill">
+      <h3>Paperilaskut</h3>
+      <p>Tevi Systems Oy<br>{{ site.Params.streetAddress }}<br>{{ site.Params.postalCode }} {{ upper site.Params.city }}</p>
+    </div>
   </div>
 </section>
+{{ end }}
+
+<div class="tip" role="tooltip" hidden><strong></strong><span></span></div>
+{{ $js := resources.Get "js/site.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
 {{ end }}

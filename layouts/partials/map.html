@@ -1,0 +1,38 @@
+{{/* Suomen kartta: rasteri (map-land.html) + referenssipaikkakunnat tiedostosta data/referenssit.yaml.
+     Projektio vastaa skriptiä, jolla map-land.html on tehty: x = (lon-20)*26.28+6, y = (70.2-lat)*60+6. */}}
+{{- $s := newScratch -}}
+{{- $first := 9999 -}}
+{{- range site.Data.referenssit -}}
+  {{- $y := .year -}}
+  {{- if lt $y $first }}{{ $first = $y }}{{ end -}}
+  {{- range .items -}}
+    {{- with .city -}}
+      {{- $s.Add (print "n|" .) 1 -}}
+      {{- $s.Add (print "y|" .) (slice $y) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- range site.Data.referenssit }}{{ range .items }}{{ with .city }}{{ if not (index site.Data.paikkakunnat .) }}{{ errorf "Paikkakunnalta %q puuttuvat koordinaatit tiedostosta data/paikkakunnat.yaml" . }}{{ end }}{{ end }}{{ end }}{{ end -}}
+{{- $labels := dict "Kalajoki" (slice 15 4 "start") "Helsinki" (slice 0 22 "middle") "Saariselkä" (slice -10 4 "end") -}}
+<figure class="map" data-map>
+  <svg viewBox="0 0 322 642" role="img" aria-labelledby="map-t">
+    <title id="map-t">Suomen kartta, johon on merkitty referenssikohteiden paikkakunnat</title>
+    {{ partial "map-land.html" . }}
+    {{- range $name, $ll := site.Data.paikkakunnat }}
+      {{- with $s.Get (print "n|" $name) }}
+        {{- $n := . -}}
+        {{- $years := $s.Get (print "y|" $name) | uniq | sort -}}
+        {{- $x := add (mul (sub (index $ll 1) 20.0) 26.28) 6 -}}
+        {{- $y := add (mul (sub 70.2 (index $ll 0)) 60) 6 -}}
+        {{- $r := add 2.4 (mul (math.Sqrt $n) 0.95) -}}
+        <g class="city{{ if eq $name site.Params.city }} home{{ end }}" data-name="{{ $name }}" data-years="{{ delimit $years " " }}" data-tip-value="{{ $n }} {{ cond (eq $n 1) "kohde" "kohdetta" }}" data-tip-label="{{ $name }}, {{ index $years 0 }}{{ if gt (len $years) 1 }}–{{ index $years (sub (len $years) 1) }}{{ end }}" style="--d:{{ mul (sub (index $years 0) $first) 110 }}ms">
+          {{- if eq $name site.Params.city }}<circle class="ring" cx="{{ printf "%.1f" $x }}" cy="{{ printf "%.1f" $y }}" r="{{ printf "%.1f" (add $r 5) }}"/>{{ end -}}
+          <circle class="dot" cx="{{ printf "%.1f" $x }}" cy="{{ printf "%.1f" $y }}" r="{{ printf "%.1f" $r }}"/>
+          {{- with index $labels $name }}
+          <text x="{{ printf "%.1f" (add $x (index . 0)) }}" y="{{ printf "%.1f" (add $y (index . 1)) }}" text-anchor="{{ index . 2 }}">{{ $name }}</text>
+          {{- end }}
+        </g>
+      {{- end }}
+    {{- end }}
+  </svg>
+</figure>
