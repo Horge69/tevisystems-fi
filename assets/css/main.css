@@ -180,6 +180,12 @@ a:hover { color: var(--meno); }
 /* Yritys, yhteystiedot, laskutus */
 .band { padding-block: clamp(64px, 10vw, 128px); border-top: 1px solid var(--rule); }
 .band h2 { margin-bottom: clamp(28px, 4vw, 48px); }
+.about { display: grid; gap: 40px clamp(40px, 6vw, 96px); align-items: start; }
+@media (min-width: 900px) { .about { grid-template-columns: minmax(0, 1fr) clamp(240px, 26vw, 320px); } }
+.facts { margin: 0; border-top: 3px solid var(--ink); }
+.facts div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.facts dt { color: var(--ink-2); font-size: 0.95rem; }
+.facts dd { margin: 0; font-weight: 750; font-stretch: 75%; font-size: 1.5rem; line-height: 1.1; text-align: right; }
 .prose { max-width: 36em; font-size: clamp(1.125rem, 1.5vw, 1.3rem); line-height: 1.55; }
 
 .people { margin: 0; padding: 0; list-style: none; }

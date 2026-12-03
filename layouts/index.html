@@ -32,8 +32,15 @@
 
 <section class="wrap band" id="yritys" aria-labelledby="yritys-h">
   <h2 id="yritys-h">Yritys</h2>
-  <div class="prose">
-    {{ range .Params.history }}<p>{{ . }}</p>{{ end }}
+  <div class="about">
+    <div class="prose">
+      {{ range .Params.history }}<p>{{ . }}</p>{{ end }}
+    </div>
+    <dl class="facts">
+      {{ range .Params.facts }}<div><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>{{ end }}
+      <div><dt>Referenssejä</dt><dd>{{ $sum.total }} kohdetta</dd></div>
+      <div><dt>Paikkakuntia</dt><dd>{{ $sum.cities }}</dd></div>
+    </dl>
   </div>
 </section>
 
