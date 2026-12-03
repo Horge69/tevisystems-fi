@@ -1,13 +1,13 @@
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="{{ "/" | relURL }}" aria-label="Tevi Systems Oy, etusivu">
+    <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="Tevi Systems Oy, etusivu">
       <img src="{{ "img/tevi-logo.svg" | relURL }}" width="40" height="40" alt="">
       <span>Tevi Systems</span>
     </a>
     <nav class="nav" aria-label="Päävalikko">
       <ul>
         {{ range site.Menus.main }}
-        <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+        <li><a href="{{ if hasPrefix .URL "#" }}{{ site.Home.RelPermalink }}{{ end }}{{ .URL }}">{{ .Name }}</a></li>
         {{ end }}
       </ul>
     </nav>

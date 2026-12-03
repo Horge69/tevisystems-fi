@@ -25,15 +25,15 @@ disableKinds = ['taxonomy', 'term', 'rss', 'section']
     weight = 10
   [[menus.main]]
     name = 'Yritys'
-    url = '/#yritys'
+    url = '#yritys'
     weight = 20
   [[menus.main]]
     name = 'Yhteystiedot'
-    url = '/#yhteystiedot'
+    url = '#yhteystiedot'
     weight = 30
   [[menus.main]]
     name = 'Laskutus'
-    url = '/#laskutus'
+    url = '#laskutus'
     weight = 40
 
 [minify]

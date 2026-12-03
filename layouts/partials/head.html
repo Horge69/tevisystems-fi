@@ -4,6 +4,7 @@
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $desc }}">
 <link rel="canonical" href="{{ .Permalink }}">
+{{ if site.Params.noindex }}<meta name="robots" content="noindex, nofollow">{{ end }}
 <link rel="icon" href="{{ "img/tevi-logo.svg" | relURL }}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{ "img/apple-touch-icon.png" | relURL }}">
 <meta name="theme-color" content="#eef2f3" media="(prefers-color-scheme: light)">
