@@ -44,7 +44,17 @@ body {
   margin: 0;
   font: 400 1.0625rem/1.6 "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--ink);
-  background: var(--bg);
+  background-color: var(--bg);
+  /* Piirustuspaperin ruudukko: 6 mm ruudut, 30 mm pääviivat. */
+  --grid: color-mix(in srgb, var(--ink) 3.2%, transparent);
+  --grid-major: color-mix(in srgb, var(--ink) 6.5%, transparent);
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: calc(50% - 60px) -1px;
 }
 h1, h2, h3 { margin: 0; font-weight: 800; font-stretch: 62%; line-height: 0.9; letter-spacing: -0.005em; text-wrap: balance; }
 p { margin: 0 0 1em; }
@@ -97,6 +107,9 @@ a:hover { color: var(--meno); }
 .map svg { display: block; width: min(100%, 300px); height: auto; overflow: visible; }
 .map .land { fill: none; stroke: var(--land); stroke-width: 3.6; stroke-linecap: round; }
 .map svg { touch-action: pan-y; }
+.map .route { fill: none; stroke: color-mix(in srgb, var(--meno) 30%, var(--bg)); stroke-width: 1; stroke-linecap: round; transition: stroke 0.35s ease, opacity 0.35s ease; }
+.map[data-active] .route { opacity: 0.35; stroke: var(--land); }
+.map .route.is-hover, .map[data-active] .route.on { opacity: 1; stroke: var(--meno); stroke-width: 1.4; }
 .map .city .dot { fill: var(--meno); transition: fill 0.35s ease, opacity 0.35s ease; }
 .map .city.is-hover .dot { stroke: var(--bg); stroke-width: 2px; filter: brightness(1.15); }
 .map .city.is-hover .dot, .map[data-active] .city.is-hover .dot { fill: var(--meno); opacity: 1; }
@@ -115,8 +128,11 @@ a:hover { color: var(--meno); }
   @keyframes fade { from { opacity: 0; } }
   .map .city.ping .dot { animation: ping 0.9s ease-out; transform-box: fill-box; transform-origin: center; }
   @keyframes ping { 0% { transform: scale(1); } 30% { transform: scale(1.9); } 100% { transform: scale(1); } }
-  .map .city { animation: pop 0.6s cubic-bezier(.2, .9, .3, 1.3) both; animation-delay: calc(var(--d) + 250ms); transform-box: fill-box; transform-origin: center; }
+  .map .city { animation: pop 0.6s cubic-bezier(.2, .9, .3, 1.3) both; animation-delay: calc(var(--d) + 650ms); transform-box: fill-box; transform-origin: center; }
   @keyframes pop { from { opacity: 0; transform: scale(0); } }
+  .map .route { stroke-dasharray: 1; animation: draw 0.8s cubic-bezier(.4, 0, .2, 1) both; animation-delay: calc(var(--d) + 150ms); }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  .map .city.home { animation-delay: 0ms; }
 }
 
 .refs { padding-block: clamp(48px, 8vw, 96px) clamp(64px, 10vw, 128px); }

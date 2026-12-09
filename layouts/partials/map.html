@@ -18,6 +18,23 @@
   <svg viewBox="0 0 322 642" role="img" aria-labelledby="map-t">
     <title id="map-t">Suomen kartta, johon on merkitty referenssikohteiden paikkakunnat</title>
     {{ partial "map-land.html" . }}
+    {{- /* Reitit kotipaikasta jokaiselle referenssipaikkakunnalle: loiva kaari, piirtyy esiin latauksessa. */ -}}
+    {{- with index hugo.Data.paikkakunnat site.Params.city }}
+    {{- $kx := add (mul (sub (index . 1) 20.0) 26.28) 6 -}}
+    {{- $ky := add (mul (sub 70.2 (index . 0)) 60) 6 }}
+    <g class="routes">
+    {{- range $name, $ll := hugo.Data.paikkakunnat }}
+      {{- if and ($s.Get (print "n|" $name)) (ne $name site.Params.city) }}
+        {{- $years := $s.Get (print "y|" $name) | uniq | sort -}}
+        {{- $x := add (mul (sub (index $ll 1) 20.0) 26.28) 6 -}}
+        {{- $y := add (mul (sub 70.2 (index $ll 0)) 60) 6 -}}
+        {{- $cx := sub (div (add $kx $x) 2.0) (mul (sub $y $ky) 0.2) -}}
+        {{- $cy := add (div (add $ky $y) 2.0) (mul (sub $x $kx) 0.2) }}
+      <path class="route" data-name="{{ $name }}" pathLength="1" d="M{{ printf "%.1f" $kx }} {{ printf "%.1f" $ky }}Q{{ printf "%.1f" $cx }} {{ printf "%.1f" $cy }} {{ printf "%.1f" $x }} {{ printf "%.1f" $y }}" style="--d:{{ mul (sub (index $years 0) $first) 110 }}ms"/>
+      {{- end }}
+    {{- end }}
+    </g>
+    {{- end }}
     {{- range $name, $ll := hugo.Data.paikkakunnat }}
       {{- with $s.Get (print "n|" $name) }}
         {{- $n := . -}}

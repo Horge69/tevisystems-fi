@@ -44,13 +44,15 @@ if (map) {
     const c = g.querySelector(".dot");
     return { g, dot: c, x: +c.getAttribute("cx"), y: +c.getAttribute("cy"), r: +c.getAttribute("r") };
   });
+  const routeOf = new Map([...map.querySelectorAll(".route")].map((r) => [r.dataset.name, r]));
   let hovered = null;
   const setHover = (p) => {
     if (p === hovered) return;
-    hovered?.g.classList.remove("is-hover");
+    if (hovered) { hovered.g.classList.remove("is-hover"); routeOf.get(hovered.g.dataset.name)?.classList.remove("is-hover"); }
     hovered = p;
     if (!p) { hideTip(); return; }
     p.g.classList.add("is-hover");
+    routeOf.get(p.g.dataset.name)?.classList.add("is-hover");
     showTip(p.g, ...anchorOf(p.dot));
   };
   svg.addEventListener("pointermove", (e) => {
@@ -92,7 +94,7 @@ if (map && years.length && "IntersectionObserver" in window) {
     current = el;
     if (!el) {
       delete map.dataset.active;
-      cities.forEach((c) => c.classList.remove("on"));
+      map.querySelectorAll(".on").forEach((c) => c.classList.remove("on"));
       caption.textContent = caption.dataset.default;
       return;
     }
@@ -100,7 +102,11 @@ if (map && years.length && "IntersectionObserver" in window) {
     el.classList.add("is-active");
     bars.get(y)?.classList.add("is-active");
     map.dataset.active = y;
-    cities.forEach((c) => c.classList.toggle("on", c.dataset.years.split(" ").includes(y)));
+    cities.forEach((c) => {
+      const on = c.dataset.years.split(" ").includes(y);
+      c.classList.toggle("on", on);
+      map.querySelector(`.route[data-name="${c.dataset.name}"]`)?.classList.toggle("on", on);
+    });
     caption.textContent = el.dataset.summary;
   };
   const visible = new Set();
