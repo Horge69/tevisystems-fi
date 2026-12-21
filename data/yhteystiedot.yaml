@@ -30,7 +30,9 @@
   phone: 050 556 7823
 - name: Mikko Rintala
   role: LVI-työnjohtaja
-  duties: Huolto ja urakointi
+  duties:
+    - Huolto ja urakointi
+    - KVV- ja IV-vastaava
   area: Pääkaupunkiseutu
   email: mikko@tevisystems.fi
   phone: 050 587 6835
