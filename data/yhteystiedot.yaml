@@ -15,7 +15,7 @@
   phone: 050 338 9130
 - name: Kai Pirttijärvi
   role: LVI-työnjohtaja
-  duties: Huolto ja urakointi
+  duties: Urakointi
   area: Koko Suomi
   email: kai.pirttijarvi@tevisystems.fi
   phone: 045 139 9599
@@ -25,6 +25,12 @@
   area: Pääkaupunkiseutu
   email: mikko.vikstrom@tevisystems.fi
   phone: 050 556 7823
+- name: Mikko Rintala
+  role: LVI-työnjohtaja
+  duties: Huolto ja urakointi
+  area: Pääkaupunkiseutu
+  email: mikko@tevisystems.fi
+  phone: 050 587 6835
 - name: Essi Lumiaho
   role: Toimisto
   duties: Laskutus
