@@ -1,10 +1,12 @@
-# Esikatselu GitHub Pagesiin. Sivu on piilotettu hakukoneilta (noindex),
-# kunnes oikea julkaisu tehdään.
-name: Esikatselu GitHub Pagesiin
+# Julkaisu GitHub Pagesiin aina, kun main-haaraan tulee muutos.
+# Niin kauan kuin sivu näkyy vain github.io-osoitteessa, se piilotetaan
+# hakukoneilta (noindex). Kun oma verkkotunnus (www.tevisystems.fi) on
+# kytketty Pagesin asetuksissa, noindex poistuu automaattisesti.
+name: Julkaisu GitHub Pagesiin
 
 on:
   push:
-    branches: [main, redesign-single-page]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -32,8 +34,10 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Rakenna sivusto
         env:
-          HUGO_PARAMS_NOINDEX: "true"
-        run: hugo --gc --baseURL "${{ steps.pages.outputs.base_url }}/"
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          if [[ "$BASE_URL" == *github.io* ]]; then export HUGO_PARAMS_NOINDEX=true; fi
+          hugo --gc --baseURL "$BASE_URL/"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./public
