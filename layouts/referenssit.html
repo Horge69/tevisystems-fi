@@ -14,13 +14,17 @@
       {{- $cs := slice -}}
       {{- range .items }}{{ with .city }}{{ $cs = $cs | append . }}{{ end }}{{ end -}}
       {{- $nc := len (uniq $cs) -}}
-      <section class="year" data-year="{{ .year }}" data-summary="Vuonna {{ .year }} {{ len .items }} {{ cond (eq (len .items) 1) "kohde" "kohdetta" }} {{ $nc }} paikkakunnalla." aria-labelledby="y{{ .year }}">
-        <h2 id="y{{ .year }}">{{ .year }}</h2>
+      {{- $kpl := print (len .items) " " (cond (eq (len .items) 1) "kohde" "kohdetta") " " $nc " paikkakunnalla." }}
+      <section class="year{{ if .upcoming }} is-upcoming{{ end }}" data-year="{{ .year }}" data-summary="{{ if .upcoming }}Tilauskannassa {{ $kpl }}{{ else }}Vuonna {{ .year }} {{ $kpl }}{{ end }}" aria-labelledby="y{{ .year }}">
+        <h2 id="y{{ .year }}">{{ .year }}{{ if .upcoming }} <span class="year-tag">Tilauskannassa</span>{{ end }}</h2>
+        <div>
+        {{ if .upcoming }}<p class="year-note">Sovitut ja käynnissä olevat urakat.</p>{{ end }}
         <ul>
           {{ range .items }}
           <li{{ with .city }} data-city="{{ . }}"{{ end }}><span class="ref-name">{{ .name }}</span>{{ with or .place .city }} <span class="ref-place">{{ . }}</span>{{ end }}</li>
           {{ end }}
         </ul>
+        </div>
       </section>
       {{ end }}
     </section>

@@ -5,7 +5,13 @@ import html as h, re, subprocess, sys, tempfile, os
 page = open(sys.argv[1], encoding="utf-8").read()
 land = re.search(r'<path class="?land"? d="([^"]+)"', page).group(1)
 num = r'"?([\d.]+)"?'
-dots = re.findall(r'<circle class="?dot"? cx=' + num + ' cy=' + num + ' r=' + num, page)
+dots = []  # (x, y, r, pelkkä tilauskanta)
+for g in re.finditer(r'<g class=("[^"]*"|[^ >]+)(.*?)</g>', page, re.S):
+    if "city" not in g[1]:
+        continue
+    d = re.search(r'<circle class="?dot"? cx=' + num + ' cy=' + num + ' r=' + num, g[2])
+    if d:
+        dots.append((*d.groups(), "upcoming" in g[1]))
 ring = re.search(r'<circle class="?ring"? cx=' + num + ' cy=' + num + ' r=' + num, page)
 summary = h.unescape(re.search(r'data-default="([^"]+)"', page).group(1)).rstrip(".")
 logo = open("static/img/tevi-logo.svg", encoding="utf-8").read()
@@ -17,7 +23,7 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" view
 <rect width="1200" height="630" fill="#0f1c24"/>
 <g transform="translate({mx:.1f} 25) scale({s:.4f})">
 <path d="{land}" fill="none" stroke="#2f4350" stroke-width="3.6" stroke-linecap="round"/>
-{"".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#e5534f"/>' for x, y, r in dots)}
+{"".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#0f1c24" stroke="#e5534f" stroke-width="1.5"/>' if up else f'<circle cx="{x}" cy="{y}" r="{r}" fill="#e5534f"/>' for x, y, r, up in dots)}
 <circle cx="{ring.group(1)}" cy="{ring.group(2)}" r="{ring.group(3)}" fill="none" stroke="#e5534f" stroke-width="1.4"/>
 </g>
 <g transform="translate(80 80) scale(0.36)"><rect width="200" height="200" fill="#c73735" rx="6"/>{"".join(f'<path d="{p}" fill="#fff"/>' for p in paths)}</g>

@@ -1,7 +1,7 @@
-{{- /* Palauttaa tiedot referensseistä: kohteiden määrä, paikkakuntien määrä, tiivistelmälause. */ -}}
+{{- /* Palauttaa tiedot tehdyistä referensseistä (tilauskanta eli upcoming-vuodet ei mukana): kohteiden määrä, paikkakuntien määrä, tiivistelmälause. */ -}}
 {{- $total := 0 -}}
 {{- $cities := slice -}}
-{{- range hugo.Data.referenssit -}}
+{{- range where hugo.Data.referenssit "upcoming" "!=" true -}}
   {{- $total = add $total (len .items) -}}
   {{- range .items }}{{ with .city }}{{ $cities = $cities | append . }}{{ end }}{{ end -}}
 {{- end -}}

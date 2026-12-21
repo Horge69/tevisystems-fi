@@ -2,6 +2,8 @@
      Projektio vastaa skriptiä, jolla map-land.html on tehty: x = (lon-20)*26.28+6, y = (70.2-lat)*60+6. */}}
 {{- $s := newScratch -}}
 {{- $first := 9999 -}}
+{{- $upcoming := slice -}}
+{{- range where hugo.Data.referenssit "upcoming" true }}{{ $upcoming = $upcoming | append .year }}{{ end -}}
 {{- range hugo.Data.referenssit -}}
   {{- $y := .year -}}
   {{- if lt $y $first }}{{ $first = $y }}{{ end -}}
@@ -42,7 +44,8 @@
         {{- $x := add (mul (sub (index $ll 1) 20.0) 26.28) 6 -}}
         {{- $y := add (mul (sub 70.2 (index $ll 0)) 60) 6 -}}
         {{- $r := add 2.4 (mul (math.Sqrt $n) 0.95) -}}
-        <g class="city{{ if eq $name site.Params.city }} home{{ end }}" data-name="{{ $name }}" data-years="{{ delimit $years " " }}" data-tip-value="{{ $n }} {{ cond (eq $n 1) "kohde" "kohdetta" }}" data-tip-label="{{ $name }}, {{ index $years 0 }}{{ if gt (len $years) 1 }}–{{ index $years (sub (len $years) 1) }}{{ end }}" style="--d:{{ mul (sub (index $years 0) $first) 110 }}ms">
+        {{- $onlyUpcoming := in $upcoming (index $years 0) -}}
+        <g class="city{{ if eq $name site.Params.city }} home{{ end }}{{ if $onlyUpcoming }} upcoming{{ end }}" data-name="{{ $name }}" data-years="{{ delimit $years " " }}" data-tip-value="{{ $n }} {{ cond (eq $n 1) "kohde" "kohdetta" }}" data-tip-label="{{ $name }}, {{ index $years 0 }}{{ if gt (len $years) 1 }}–{{ index $years (sub (len $years) 1) }}{{ end }}{{ if $onlyUpcoming }}, tilauskannassa{{ end }}" style="--d:{{ mul (sub (index $years 0) $first) 110 }}ms">
           {{- if eq $name site.Params.city }}<circle class="ring" cx="{{ printf "%.1f" $x }}" cy="{{ printf "%.1f" $y }}" r="{{ printf "%.1f" (add $r 5) }}"/>{{ end -}}
           <circle class="dot" cx="{{ printf "%.1f" $x }}" cy="{{ printf "%.1f" $y }}" r="{{ printf "%.1f" $r }}"/>
           {{- with index $labels $name }}

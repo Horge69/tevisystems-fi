@@ -2,7 +2,10 @@
 # city = paikkakunta kartalla; sen on löydyttävä tiedostosta data/paikkakunnat.yaml.
 # Jos kohteella ei ole yhtä paikkakuntaa, jätä city pois.
 # featured: true nostaa kohteen etusivulle (noin 6–8 kohdetta).
+# upcoming: true merkitsee vuoden tilauskannaksi: näkyy listassa ja kartalla,
+# mutta ei kuulu tehtyjen kohteiden määriin. Poista, kun työt on tehty.
 - year: 2027
+  upcoming: true
   items:
     - { name: Sale Pyhätunturi, city: Pyhätunturi }
     - { name: Senaatti-kiinteistöt }
