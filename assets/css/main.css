@@ -209,6 +209,13 @@ a:hover { color: var(--meno); }
 .facts div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
 .facts dt { color: var(--ink-2); font-size: 0.95rem; }
 .facts dd { margin: 0; font-weight: 750; font-stretch: 75%; font-size: 1.5rem; line-height: 1.1; text-align: right; }
+.shop { margin: clamp(28px, 4vw, 44px) 0 0; padding: 0; list-style: none; counter-reset: shop; display: grid; gap: 0 32px; border-top: 1px solid var(--rule); }
+@media (min-width: 640px) { .shop { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.shop li { counter-increment: shop; padding: 20px 0 22px; border-bottom: 1px solid var(--rule); }
+.shop h3 { font-size: clamp(1.6rem, 2.4vw, 2rem); display: flex; align-items: baseline; gap: 12px; }
+.shop h3::before { content: counter(shop, decimal-leading-zero); font: 600 0.8rem/1 "Archivo", sans-serif; font-stretch: 100%; letter-spacing: 0.04em; color: var(--meno); }
+.shop p { margin: 8px 0 0; color: var(--ink-2); max-width: 30em; }
+.facts-note { margin: 14px 0 0; font-size: 0.9rem; color: var(--ink-2); }
 .prose { max-width: 36em; font-size: clamp(1.125rem, 1.5vw, 1.3rem); line-height: 1.55; }
 
 .people { margin: 0; padding: 0; list-style: none; }
@@ -261,8 +268,8 @@ a:hover { color: var(--meno); }
 @media (max-width: 640px) {
   .bar { flex-wrap: wrap; padding-block: 10px; gap: 6px; }
   .nav { width: 100%; overflow-x: auto; }
-  .nav ul { gap: 16px; }
-  .nav a { font-size: 0.92rem; }
+  .nav ul { gap: 13px; }
+  .nav a { font-size: 0.9rem; font-stretch: 87%; }
   .brand { font-size: 1.35rem; }
   :root { --head: 104px; }
 }

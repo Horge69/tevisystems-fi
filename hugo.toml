@@ -28,6 +28,10 @@ disableKinds = ['taxonomy', 'term', 'rss', 'section']
     url = '#yritys'
     weight = 20
   [[menus.main]]
+    name = 'Peltipaja'
+    url = '#peltipaja'
+    weight = 25
+  [[menus.main]]
     name = 'Yhteystiedot'
     url = '#yhteystiedot'
     weight = 30

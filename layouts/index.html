@@ -44,6 +44,26 @@
   </div>
 </section>
 
+{{ with .Params.workshop }}
+<section class="wrap band" id="peltipaja" aria-labelledby="pelti-h">
+  <h2 id="pelti-h">Peltipaja</h2>
+  <div class="about">
+    <div>
+      <p class="prose">{{ .lead }}</p>
+      <ol class="shop">
+        {{ range .items }}<li><h3>{{ .title }}</h3><p>{{ .text | markdownify }}</p></li>{{ end }}
+      </ol>
+    </div>
+    <div>
+      <dl class="facts">
+        {{ range .facts }}<div><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>{{ end }}
+      </dl>
+      {{ with .note }}<p class="facts-note">{{ . }}</p>{{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
 <section class="wrap band" id="yhteystiedot" aria-labelledby="yht-h">
   <h2 id="yht-h">Yhteystiedot</h2>
   <ul class="people">
