@@ -1,6 +1,6 @@
 ---
 title: Tevi Systems Oy
-heroTitle: LVI-urakointia Saariselältä Helsinkiin
+heroTitle: LVI-urakointia Kalajoelta koko Suomeen
 heroLead: Tevi Systems Oy on kalajokinen LVI-urakoitsija. Teemme liike- ja toimitilakohteiden LVI-urakat, saneeraukset ja huollot sekä asennamme lämmönjakokeskukset ja lämpöpumppujärjestelmät koko Suomessa.
 referencesLead: Poimintoja töistämme. Kartalla ovat kaikki paikkakunnat, joilla olemme tehneet LVI-urakoita.
 history:

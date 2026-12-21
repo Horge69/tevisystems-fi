@@ -18,7 +18,7 @@ logo = open("static/img/tevi-logo.svg", encoding="utf-8").read()
 paths = re.findall(r'<path class="cls-2" d="([^"]+)"', logo)
 s = 580 / 642
 mx = 1200 - 60 - 322 * s
-lines = [(290, "LVI-urakointia"), (380, "Saariselältä"), (470, "Helsinkiin")]
+lines = [(290, "LVI-urakointia"), (380, "Kalajoelta"), (470, "koko Suomeen")]
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
 <rect width="1200" height="630" fill="#0f1c24"/>
 <g transform="translate({mx:.1f} 25) scale({s:.4f})">
