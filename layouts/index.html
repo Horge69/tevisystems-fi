@@ -65,7 +65,11 @@
         <h3>{{ .name }}</h3>
         <p class="role">{{ .role }}</p>
       </div>
-      <p class="duties">{{ .duties }}{{ if and .duties .area }}<br>{{ end }}{{ with .area }}Alue: {{ . }}{{ end }}</p>
+      {{- /* duties voi olla teksti tai lista; listan jokainen kohta omalle rivilleen. */ -}}
+      {{- $rows := slice -}}
+      {{- with .duties }}{{ $rows = $rows | append . }}{{ end -}}
+      {{- with .area }}{{ $rows = $rows | append (print "Alue: " .) }}{{ end }}
+      <p class="duties">{{ delimit $rows "<br>" | safeHTML }}</p>
       <p class="reach">
         <a href="tel:{{ $tel }}">{{ .phone }}</a>
         <a href="mailto:{{ .email }}">{{ .email }}</a>

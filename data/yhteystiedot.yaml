@@ -1,4 +1,5 @@
 # Henkilöt yhteystietosivulla, tässä järjestyksessä.
+# duties voi olla yksi rivi tai lista, jolloin jokainen kohta näkyy omalla rivillään.
 - name: Tero Turvanen
   role: Toimitusjohtaja
   duties: Projektinhoito, urakkalaskenta, huolto- ja asennustilaukset
@@ -10,7 +11,9 @@
   phone: 044 535 6409
 - name: Teemu Nissinen
   role: Projektinhoito
-  duties: Ilmanvaihto- ja peltiurakointi, tarjouslaskenta
+  duties:
+    - Ilmanvaihto- ja peltiurakointi, tarjouslaskenta
+    - Peltipaja
   email: teemu.nissinen@tevisystems.fi
   phone: 050 338 9130
 - name: Kai Pirttijärvi
